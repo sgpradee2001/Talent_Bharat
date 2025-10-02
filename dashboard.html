@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="p-4 mb-4 bg-primary text-white rounded-3 shadow-sm">
+    <h1 class="display-5">Welcome, {{ username }}!</h1>
+    <p class="lead">Here's an overview of your training and recent activity.</p>
+</div>
+
+<ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview-pane" type="button" role="tab" aria-controls="overview-pane" aria-selected="true">
+            <i class="bi bi-pie-chart-fill me-2"></i>Overview
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activity-pane" type="button" role="tab" aria-controls="activity-pane" aria-selected="false">
+            <i class="bi bi-table me-2"></i>Recent Activity
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content bg-white p-3 border border-top-0 rounded-bottom" id="dashboardTabsContent">
+    
+    <div class="tab-pane fade show active" id="overview-pane" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">
+        <h4 class="mb-3">Quick Actions & FAQ</h4>
+        <p>Ready to improve? Jump right into your next session or review our frequently asked questions below.</p>
+        
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start my-4">
+            <a href="{{ url_for('assessment') }}" class="btn btn-primary btn-lg px-4 me-md-2">Submit New Assessment</a>
+            <a href="{{ url_for('ptrainer') }}" class="btn btn-outline-secondary btn-lg px-4">Ask AI Trainer</a>
+        </div>
+
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        <strong>How does the AI analysis work?</strong>
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Our system uses advanced computer vision models to analyze the video you upload. It tracks key biomechanical points to calculate metrics like jump distance, height, speed, and angles. This provides objective data to supplement traditional coaching.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        <strong>What video format should I upload?</strong>
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        We accept most common video formats, including MP4, MOV, and AVI. For best results, use a clear, stable video with good lighting, filmed from a side-on perspective.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        <strong>How is my data used and protected?</strong>
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Your privacy is our priority. Your uploaded videos are processed securely on our server and are only used to generate your performance analysis. They are not shared with any third parties. All personal data is encrypted and stored securely.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tab-pane fade" id="activity-pane" role="tabpanel" aria-labelledby="activity-tab" tabindex="0">
+        <h4 class="mb-3">Activity Log</h4>
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-primary">
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Activity Type</th>
+                        <th scope="col">Result</th>
+                        <th scope="col">AI Feedback</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for assessment in assessments %}
+                    <tr>
+                        <td>{{ assessment['created_at'].strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ assessment['event_type'] }}</td>
+                        <td>{{ assessment['result'] }}</td>
+                        <td>{{ assessment['feedback'] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr class="text-center"><td colspan="4">No assessments submitted yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

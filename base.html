@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Athlete Assessment{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        #background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw; 
+            height: 100vh;
+            z-index: -100;
+            object-fit: cover;
+            filter: brightness(60%);
+        }
+        
+        /* Ensure all key components are visible */
+        .card, .form-wrapper {
+             background-color: rgba(255, 255, 255, 0.9) !important;
+        }
+        main, .container {
+            position: relative;
+            z-index: 2; /* Lifts main content */
+        }
+        .offcanvas {
+            /* ✨ THIS IS THE KEY FIX ✨ */
+            z-index: 1050; /* Lifts the sidebar on top of everything */
+            background-color: rgba(255, 255, 255, 0.95) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline id="background-video">
+        <source src="{{ url_for('static', filename='videos/background.mp4') }}" type="video/mp4">
+    </video>
+
+    {% if session['user_id'] %}
+    <main class="container-fluid mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+                <i class="bi bi-list"></i>
+            </button>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">Logout</a>
+        </div>
+        {% block content %}{% endblock %}
+    </main>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Athlete Portal</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}"><i class="bi bi-house-door-fill me-2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('assessment') }}"><i class="bi bi-clipboard2-data-fill me-2"></i> Assessment</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('ptrainer') }}"><i class="bi bi-person-video3 me-2"></i> AI Trainer</a></li>
+            </ul>
+        </div>
+    </div>
+
+    {% else %}
+        <div class="container">
+            {% block content_logged_out %}{% endblock %}
+        </div>
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

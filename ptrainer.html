@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}AI Trainer{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-person-video3 me-2"></i>AI Personal Trainer</h4>
+    </div>
+    <div class="card-body p-4">
+        <p class="lead">Ask me anything about your training plan, nutrition, or technique to achieve your goals.</p>
+        
+        <form method="post" class="mt-4">
+            <div class="mb-3">
+                <label for="user_query" class="form-label"><strong>Your Question:</strong></label>
+                <textarea name="user_query" id="user_query" rows="4" class="form-control form-control-lg" placeholder="e.g., What are the best drills to improve my explosive power?"></textarea>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Ask the AI Coach 🧠</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if ai_response %}
+<div class="mt-4">
+    <div class="card border-primary shadow-sm">
+        <div class="card-header bg-light border-primary">
+            <h5 class="mb-0 text-primary">
+                <i class="bi bi-robot me-2"></i>Coach's Response
+            </h5>
+        </div>
+        <div class="card-body">
+            <p class="fs-5">{{ ai_response }}</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
